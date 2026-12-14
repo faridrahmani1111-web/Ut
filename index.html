@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون علوم تجربی پایه هشتم — طراح: مهندس رحمانی</title>
+<style>
+:root{--orange:#ea580c;--orange2:#f97316;--deep:#c2410c;--red:#dc2626;--slate:#64748b;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{background:#1a0a00;}
+
+body{
+  font-family:Tahoma,"Segoe UI",Arial,sans-serif;
+  min-height:100vh;padding:18px 14px 40px;color:#1e293b;
+  position:relative;overflow-x:hidden;
+
+  background:
+    radial-gradient(ellipse 70% 50% at 12% 0%,rgba(234,88,12,.45),transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 8%,rgba(249,115,22,.35),transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 110%,rgba(194,65,12,.35),transparent 65%),
+    #1a0a00;
+  background-attachment:fixed;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(251,146,60,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(251,146,60,.08) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(circle at 50% 35%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(circle at 50% 35%,#000 0%,transparent 78%);
+}
+body::after{
+  content:'';position:fixed;z-index:0;pointer-events:none;
+  width:520px;height:520px;border-radius:50%;top:-160px;right:-120px;
+  background:radial-gradient(circle,rgba(251,146,60,.5),transparent 70%);
+  filter:blur(70px);animation:orbFloat 16s ease-in-out infinite alternate;
+}
+@keyframes orbFloat{from{transform:translate(0,0) scale(1);}to{transform:translate(-120px,120px) scale(1.25);}}
+
+.wrap{max-width:840px;margin:0 auto;position:relative;z-index:1;}
+
+.card{
+  background:#fff;border-radius:24px;padding:26px 22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#ea580c,#f97316,#c2410c);
+}
+.hidden{display:none !important;}
+
+.brand{text-align:center;margin-bottom:22px;}
+.brand h1{font-size:19px;margin:0 0 8px;color:#0f172a;letter-spacing:.2px;}
+.brand p{margin:0;font-size:13px;color:var(--slate);line-height:1.9;}
+.badge{
+  display:inline-block;margin-top:12px;padding:7px 18px;border-radius:999px;
+  background:linear-gradient(90deg,#ea580c,#f97316);color:#fff;
+  font-size:13px;font-weight:bold;box-shadow:0 6px 18px rgba(234,88,12,.45);
+}
+
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:13px;margin-bottom:6px;color:#334155;font-weight:bold;}
+.field input{
+  width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:12px;
+  font-family:inherit;font-size:14px;outline:none;transition:.2s;background:#f8fafc;
+}
+.field input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(234,88,12,.15);}
+
+.btn{
+  width:100%;padding:14px;border:none;border-radius:14px;
+  background:linear-gradient(90deg,#ea580c,#f97316);color:#fff;
+  font-family:inherit;font-size:15px;font-weight:bold;cursor:pointer;
+  transition:.2s;box-shadow:0 8px 22px rgba(234,88,12,.4);
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.btn.ghost{background:#f1f5f9;color:#334155;box-shadow:none;}
+
+.err{color:var(--red);font-size:13px;text-align:center;margin-top:12px;min-height:18px;}
+
+.note{
+  background:#fff7ed;border-right:4px solid var(--orange);border-radius:10px;
+  padding:12px 14px;font-size:12.5px;color:#9a3412;line-height:1.9;margin-top:18px;
+}
+
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-radius:16px;padding:12px 16px;margin-bottom:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.stu{font-size:12.5px;color:#475569;}
+.stu b{color:#0f172a;}
+.timer{
+  font-family:"Courier New",monospace;font-size:22px;font-weight:bold;
+  color:#0f172a;background:#fff7ed;border-radius:12px;padding:6px 16px;
+  min-width:110px;text-align:center;letter-spacing:1px;
+}
+.timer.warn{color:#fff;background:var(--red);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+.progress-wrap{margin:6px 0 18px;}
+.progress-text{font-size:12.5px;color:#475569;margin-bottom:8px;text-align:center;}
+.progress-track{height:8px;background:#ffedd5;border-radius:999px;overflow:hidden;}
+.progress-fill{
+  height:100%;width:5%;background:linear-gradient(90deg,#ea580c,#f97316);
+  border-radius:999px;transition:width .3s;
+}
+
+.q{border:2px solid #ffedd5;border-radius:16px;padding:16px;margin-bottom:16px;background:#fffbf7;}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.q-num{background:#9a3412;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;}
+.q-tag{font-size:11px;padding:4px 10px;border-radius:999px;background:#ffedd5;color:#9a3412;}
+.q-text{font-size:14.5px;line-height:2;margin:0 0 12px;color:#0f172a;}
+
+.options{display:flex;flex-direction:column;gap:9px;}
+.opt{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  border:2px solid #e2e8f0;border-radius:12px;background:#fff;
+  cursor:pointer;font-size:14px;transition:.15s;line-height:1.8;
+}
+.opt:hover{border-color:#fb923c;background:#fff7ed;}
+.opt input{accent-color:var(--orange);width:17px;height:17px;cursor:pointer;flex-shrink:0;}
+.opt.sel{border-color:var(--orange);background:#ffedd5;}
+
+.nav{display:flex;gap:12px;margin-top:6px;}
+.nav .btn{flex:1;}
+
+.score-box{text-align:center;padding:22px 0 8px;}
+.score-circle{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;
+  box-shadow:0 14px 40px rgba(234,88,12,.5);
+}
+.score-circle .num{font-size:44px;font-weight:bold;line-height:1;}
+.score-circle .of{font-size:12px;opacity:.85;margin-top:6px;}
+
+.rows{margin-top:18px;border-top:1px dashed #ffedd5;padding-top:14px;}
+.row{display:flex;justify-content:space-between;padding:11px 4px;font-size:13.5px;border-bottom:1px solid #fff7ed;}
+.row:last-child{border:none;}
+.row b{color:#0f172a;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= صفحهٔ شروع ================= -->
+  <div id="startScreen" class="card">
+    <div class="brand">
+      <h1>آزمون علوم تجربی پایهٔ هشتم</h1>
+      <p>فصل‌های ۱ تا ۸ &nbsp;|&nbsp; ۲۰ سؤال &nbsp;|&nbsp; مدت زمان: ۲۰ دقیقه</p>
+      <div class="badge">طراح: مهندس رحمانی</div>
+    </div>
+
+    <div class="field">
+      <label for="fname">نام</label>
+      <input id="fname" type="text" placeholder="نام خود را وارد کنید" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="lname">نام خانوادگی</label>
+      <input id="lname" type="text" placeholder="نام خانوادگی خود را وارد کنید" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="cls">نام کلاس</label>
+      <input id="cls" type="text" placeholder="مثلاً ۸ / ۱" autocomplete="off">
+    </div>
+
+    <button class="btn" id="startBtn">شروع آزمون</button>
+    <div class="err" id="errMsg"></div>
+
+    <div class="note">
+      <b>نکته:</b> پس از شروع آزمون، زمان‌سنج فعال می‌شود.
+      سؤالات یکی‌یکی نمایش داده می‌شوند و می‌توانید بین آن‌ها جابه‌جا شوید.
+      در صورت خروج از صفحهٔ آزمون، تعداد آن ثبت می‌شود.
+    </div>
+  </div>
+
+  <!-- ================= صفحهٔ آزمون ================= -->
+  <div id="quizScreen" class="hidden">
+    <div class="topbar">
+      <div class="stu">
+        آزمون‌دهنده: <b id="stuName">—</b> &nbsp;|&nbsp; کلاس: <b id="stuClass">—</b>
+      </div>
+      <div class="timer" id="timer">۲۰:۰۰</div>
+    </div>
+
+    <div class="card">
+      <div class="brand" style="margin-bottom:16px">
+        <h1>آزمون علوم تجربی پایهٔ هشتم</h1>
+        <div class="badge">طراح: مهندس رحمانی</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-text" id="progressBar">سؤال ۱ از ۲۰</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="questions"></div>
+
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">قبلی</button>
+        <button class="btn" id="nextBtn">سؤال بعدی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= صفحهٔ کارنامه ================= -->
+  <div id="resultScreen" class="card hidden">
+    <div class="brand">
+      <h1>کارنامهٔ آزمون علوم تجربی پایهٔ هشتم</h1>
+      <div class="badge">طراح: مهندس رحمانی</div>
+    </div>
+
+    <div class="score-box">
+      <div class="score-circle">
+        <div class="num" id="finalScore">۰</div>
+        <div class="of">از ۲۰</div>
+      </div>
+    </div>
+
+    <div class="rows">
+      <div class="row"><span>نام و نام خانوادگی</span><b id="rName">—</b></div>
+      <div class="row"><span>نام کلاس</span><b id="rClass">—</b></div>
+      <div class="row"><span>مدت زمان صرف‌شده</span><b id="rTime">—</b></div>
+      <div class="row"><span>تعداد خروج از صفحهٔ آزمون</span><b id="rExit">—</b></div>
+      <div class="row"><span>نمرهٔ نهایی</span><b id="rScore">—</b></div>
+    </div>
+
+    <div class="note" id="rNote"></div>
+
+    <button class="btn ghost" style="margin-top:16px" onclick="location.reload()">آزمون جدید</button>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   ۲۰ سؤال — علوم تجربی پایهٔ هشتم (فصل ۱ تا ۸)
+   ========================================================= */
+const QUESTIONS = [
+  /* ---------- فصل ۱: مخلوط و جداسازی مواد ---------- */
+  {
+    chapter:'فصل ۱',
+    text:'برای جداسازی نمک از آب‌نمک از کدام روش استفاده می‌شود؟',
+    options:['صاف کردن','تبخیر','تقطیر','کروماتوگرافی'],
+    answer:1
+  },
+  {
+    chapter:'فصل ۱',
+    text:'کدام‌یک از موارد زیر یک مخلوط ناهمگن است؟',
+    options:['آب‌نمک','هوا','شربت خاکشیر','آلیاژ برنج'],
+    answer:2
+  },
+  {
+    chapter:'فصل ۱',
+    text:'در صنعت برای جدا کردن چربی از شیر از کدام دستگاه استفاده می‌شود؟',
+    options:['قیف جداسازی','سانتریفیوژ (گریزانه)','دستگاه تقطیر','کاغذ صافی'],
+    answer:1
+  },
+
+  /* ---------- فصل ۲: تغییرهای شیمیایی در خدمت زندگی ---------- */
+  {
+    chapter:'فصل ۲',
+    text:'کدام‌یک از موارد زیر یک تغییر شیمیایی است؟',
+    options:['ذوب شدن یخ','حل شدن قند در آب','زنگ زدن آهن','تبخیر آب'],
+    answer:2
+  },
+  {
+    chapter:'فصل ۲',
+    text:'کدام گزینه از نشانه‌های یک تغییر شیمیایی نیست؟',
+    options:['تولید گاز','تشکیل رسوب','تغییر حالت ماده','تغییر بو'],
+    answer:2
+  },
+  {
+    chapter:'فصل ۲',
+    text:'وقتی یک میخ آهنی را در محلول نمک مس قرار می‌دهیم، چه مشاهده می‌کنیم؟',
+    options:[
+      'هیچ تغییری رخ نمی‌دهد',
+      'رسوبی از فلز مس روی میخ تشکیل می‌شود',
+      'محلول به رنگ آبی درمی‌آید',
+      'گاز اکسیژن آزاد می‌شود'
+    ],
+    answer:1
+  },
+
+  /* ---------- فصل ۳: از درون اتم چه خبر ---------- */
+  {
+    chapter:'فصل ۳',
+    text:'کدام ذرهٔ زیراتمی بار الکتریکی نسبی منفی دارد؟',
+    options:['پروتون','نوترون','الکترون','هسته'],
+    answer:2
+  },
+  {
+    chapter:'فصل ۳',
+    text:'اگر اتمی یک الکترون از دست بدهد، چه بار الکتریکی پیدا می‌کند؟',
+    options:['خنثی می‌ماند','بار مثبت','بار منفی','بار دو برابر مثبت'],
+    answer:1
+  },
+  {
+    chapter:'فصل ۳',
+    text:'عدد اتمی یک عنصر برابر با کدام است؟',
+    options:['تعداد نوترون‌ها','تعداد پروتون‌ها','مجموع پروتون و نوترون','تعداد الکترون‌های لایهٔ ظرفیت'],
+    answer:1
+  },
+
+  /* ---------- فصل ۴: تنظیم عصبی ---------- */
+  {
+    chapter:'فصل ۴',
+    text:'کدام بخش از مغز مرکز کنترل تنفس، ضربان قلب و فشار خون است؟',
+    options:['مخ','مخچه','بصل‌النخاع','هیپوتالاموس'],
+    answer:2
+  },
+  {
+    chapter:'فصل ۴',
+    text:'مسیر یک پیام عصبی به‌ترتیب از کدام اجزا می‌گذرد؟',
+    options:[
+      'دندریت ← جسم سلولی ← آکسون ← سیناپس',
+      'آکسون ← جسم سلولی ← دندریت ← سیناپس',
+      'سیناپس ← دندریت ← آکسون ← جسم سلولی',
+      'جسم سلولی ← سیناپس ← دندریت ← آکسون'
+    ],
+    answer:0
+  },
+  {
+    chapter:'فصل ۴',
+    text:'پاسخ غیرارادی و سریع بدن به یک محرک را چه می‌نامند؟',
+    options:['ارادی','رفلکس (بازتاب)','تفکر','حافظه'],
+    answer:1
+  },
+
+  /* ---------- فصل ۵: حس و حرکت ---------- */
+  {
+    chapter:'فصل ۵',
+    text:'کدام بخش از چشم مسئول تبدیل اثر نور به پیام عصبی است؟',
+    options:['قرنیه','عنبیه','شبکیه','عدسی'],
+    answer:2
+  },
+  {
+    chapter:'فصل ۵',
+    text:'کدام‌یک از اندام‌های زیر در دستگاه حرکتی نقش دارد؟',
+    options:['کبد','کلیه','استخوان','روده'],
+    answer:2
+  },
+  {
+    chapter:'فصل ۵',
+    text:'گیرنده‌های مزهٔ ترشی بیشتر در کدام قسمت زبان قرار دارند؟',
+    options:['نوک زبان','کناره‌های زبان','ته زبان','وسط زبان'],
+    answer:1
+  },
+
+  /* ---------- فصل ۶: تنظیم هورمونی ---------- */
+  {
+    chapter:'فصل ۶',
+    text:'هورمون رشد از کدام غده ترشح می‌شود؟',
+    options:['تیروئید','هیپوفیز','لوزالمعده','فوق کلیه'],
+    answer:1
+  },
+  {
+    chapter:'فصل ۶',
+    text:'کدام غده در شرایط فشار جسمی و روحی نقش مهمی دارد؟',
+    options:['غدهٔ تیروئید','غدهٔ فوق کلیه','غدهٔ پارا تیروئید','غدهٔ بزاقی'],
+    answer:1
+  },
+
+  /* ---------- فصل ۷: الفبای زیست‌فناوری ---------- */
+  {
+    chapter:'فصل ۷',
+    text:'ژن‌ها (مادهٔ وراثتی) در کدام بخش سلول قرار دارند؟',
+    options:['سیتوپلاسم','هسته','غشای سلولی','واکوئل'],
+    answer:1
+  },
+  {
+    chapter:'فصل ۷',
+    text:'کدام‌یک از موارد زیر از کاربردهای زیست‌فناوری است؟',
+    options:[
+      'تولید انسولین با باکتری‌های دستکاری‌شده',
+      'ساخت آلیاژهای فلزی',
+      'تولید پلاستیک از نفت',
+      'استخراج آهن از سنگ‌آهن'
+    ],
+    answer:0
+  },
+
+  /* ---------- فصل ۸: تولیدمثل در جانداران ---------- */
+  {
+    chapter:'فصل ۸',
+    text:'کدام‌یک از جانداران زیر به روش «دونیم شدن» تولیدمثل می‌کند؟',
+    options:['مخمر','باکتری','قارچ','گیاه'],
+    answer:1
+  },
+  {
+    chapter:'فصل ۸',
+    text:'در کدام نوع تولیدمثل، جاندار جدید از ترکیب سلول جنسی نر و ماده به وجود می‌آید؟',
+    options:['تولیدمثل غیرجنسی','تولیدمثل جنسی','جوانه زدن','قطعه قطعه شدن'],
+    answer:1
+  }
+];
+
+/* =========================================================
+   متغیرهای وضعیت
+   ========================================================= */
+const TOTAL_TIME = 20 * 60;
+const state = {
+  started:false, finished:false, exits:0, left:TOTAL_TIME,
+  timerId:null, fname:'', lname:'', cls:''
+};
+let ordered = [];
+let answers = [];
+let page = 0;
+
+const $ = id => document.getElementById(id);
+function fa(n){ return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+function faTime(sec){
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return fa(String(m).padStart(2,'0')) + ':' + fa(String(s).padStart(2,'0'));
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* =========================================================
+   ثبت خروج از صفحه
+   ========================================================= */
+document.addEventListener('visibilitychange', function(){
+  if (state.started && !state.finished && document.hidden) state.exits++;
+});
+
+/* =========================================================
+   شروع آزمون
+   ========================================================= */
+$('startBtn').addEventListener('click', function(){
+  const fn = $('fname').value.trim();
+  const ln = $('lname').value.trim();
+  const cl = $('cls').value.trim();
+  if (!fn || !ln || !cl){
+    $('errMsg').textContent = 'لطفاً نام، نام خانوادگی و نام کلاس را کامل وارد کنید.';
+    return;
+  }
+  $('errMsg').textContent = '';
+  state.fname = fn; state.lname = ln; state.cls = cl; state.started = true;
+  ordered = shuffle(QUESTIONS);
+  answers = new Array(ordered.length).fill(null);
+  page = 0;
+  $('startScreen').classList.add('hidden');
+  $('quizScreen').classList.remove('hidden');
+  $('stuName').textContent = fn + ' ' + ln;
+  $('stuClass').textContent = cl;
+  renderPage();
+  updateTimerUI();
+  startTimer();
+  window.scrollTo(0, 0);
+});
+
+/* =========================================================
+   نمایش صفحهٔ فعلی
+   ========================================================= */
+function renderPage(){
+  const q = ordered[page];
+  const box = $('questions');
+  let html = '';
+  html += '<div class="q">';
+  html +=   '<div class="q-head">';
+  html +=     '<span class="q-num">سؤال ' + fa(page + 1) + ' از ' + fa(ordered.length) + '</span>';
+  html +=     '<span class="q-tag">' + q.chapter + '</span>';
+  html +=   '</div>';
+  html +=   '<p class="q-text">' + q.text + '</p>';
+  html +=   '<div class="options">';
+  q.options.forEach(function(opt, j){
+    const checked = answers[page] === j ? ' checked' : '';
+    const sel = answers[page] === j ? ' sel' : '';
+    html += '<label class="opt' + sel + '">' +
+              '<input type="radio" name="q" value="' + j + '"' + checked + '>' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+  });
+  html +=   '</div>';
+  html += '</div>';
+  box.innerHTML = html;
+
+  box.querySelectorAll('input[type="radio"]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      const j = Number(inp.value);
+      answers[page] = j;
+      box.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+      const lbl = inp.closest('.opt');
+      if (lbl) lbl.classList.add('sel');
+    });
+  });
+
+  $('prevBtn').style.visibility = page === 0 ? 'hidden' : 'visible';
+  $('nextBtn').textContent = page === ordered.length - 1 ? 'پایان آزمون' : 'سؤال بعدی';
+  $('progressBar').textContent = 'سؤال ' + fa(page + 1) + ' از ' + fa(ordered.length);
+  $('progressFill').style.width = ((page + 1) / ordered.length * 100) + '%';
+}
+
+/* =========================================================
+   دکمه‌های ناوبری
+   ========================================================= */
+$('prevBtn').addEventListener('click', function(){
+  if (page > 0){ page--; renderPage(); window.scrollTo(0, 0); }
+});
+$('nextBtn').addEventListener('click', function(){
+  if (page < ordered.length - 1){
+    page++; renderPage(); window.scrollTo(0, 0);
+  } else {
+    finish(false);
+  }
+});
+
+/* =========================================================
+   زمان‌سنج
+   ========================================================= */
+function startTimer(){
+  state.timerId = setInterval(function(){
+    state.left--;
+    updateTimerUI();
+    if (state.left <= 0){ clearInterval(state.timerId); finish(true); }
+  }, 1000);
+}
+function updateTimerUI(){
+  const t = $('timer');
+  t.textContent = faTime(Math.max(state.left, 0));
+  if (state.left <= 120) t.classList.add('warn');
+  else t.classList.remove('warn');
+}
+
+/* =========================================================
+   پایان آزمون و کارنامه
+   ========================================================= */
+function finish(autoEnded){
+  if (state.finished) return;
+  state.finished = true;
+  clearInterval(state.timerId);
+
+  let correct = 0;
+  ordered.forEach(function(q, i){
+    if (answers[i] !== null && answers[i] === q.answer) correct++;
+  });
+  const totalQuestions = ordered.length;
+  const wrong = totalQuestions - correct;
+
+  let score = (correct * 2) - (wrong * 2) - (state.exits * 2);
+  if (score < 0) score = 0;
+  if (score > 20) score = 20;
+
+  const usedTime = TOTAL_TIME - Math.max(state.left, 0);
+
+  $('quizScreen').classList.add('hidden');
+  $('resultScreen').classList.remove('hidden');
+
+  $('rName').textContent = state.fname + ' ' + state.lname;
+  $('rClass').textContent = state.cls;
+  $('rTime').textContent = faTime(usedTime);
+  $('rExit').textContent = fa(state.exits) + ' بار';
+  $('rScore').textContent = fa(score) + ' از ۲۰';
+  $('finalScore').textContent = fa(score);
+
+  let note = '';
+  if (autoEnded) note += '<b>زمان آزمون به پایان رسید.</b><br>';
+  note += 'شما در طول آزمون <b>' + fa(state.exits) + ' بار</b> از صفحهٔ آزمون خارج شدید.';
+  $('rNote').innerHTML = note;
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
